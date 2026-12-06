@@ -77,8 +77,6 @@ fn.mprotect = new NativeFunction(0x4a, 'number');
 fn.madvise = new NativeFunction(0x4b, 'number');
 fn.fcntl = new NativeFunction(0x5c, 'number');
 fn.socket = new NativeFunction(0x61, 'number');
-fn.connect = new NativeFunction(0x62, 'number');
-fn.getuid = new NativeFunction(0x18, 'number');
 fn.socketpair = new NativeFunction(0x87, 'number');
 fn.setsockopt = new NativeFunction(0x69, 'number');
 fn.getsockopt = new NativeFunction(0x76, 'number');
@@ -642,36 +640,20 @@ function jailbreak() {
 async function kernel_main() {
   logger.info('===KERNEL===');
 
-  // Check the current WebKit process credentials before starting the exploit.
-  // FreeBSD syscall 24 (0x18) is getuid().
-  let currentUid = -1;
-  try {
-    currentUid = fn.getuid.invoke();
-  } catch (error) {
-    logger.debug(`getuid check failed; continuing normal exploit flow: ${error.message || error}`);
-  }
-
-  if (currentUid === 0) {
-    logger.info('System is already jailbroken (uid 0). Skipping kernel exploit.');
-    logger.info('===GoldHEN Sudah Dimuat===');
-    return;
-  }
-
-  logger.info(`Current UID is ${currentUid}. Starting kernel exploit.`);
   await exploit();
 
   find_all_proc();
 
-  // Keep the original post-exploit privPS4 Host by Mgstoreilege check and jailbreak path unchanged.
+  // Avoid reapplying if already done
   if (fn.setuid.invoke(0) === -1) {
     jailbreak();
 
-    notify('Jailbreak UwU');
+    notify('Jailbroken !!');
 
     await post_jailbreak();
   }
 
-  logger.info('===GoldHEN Berhasil Dimuat===');
+  logger.info('===END===');
 }
 //#endregion
 //#region Structs

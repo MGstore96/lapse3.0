@@ -997,7 +997,8 @@ function double_free_reqs1() {
       // replace dirty with new socket
       spray_socks.push(make_socket(AF_INET6, SOCK_DGRAM));
 
-      break;    }
+      break;
+    }
   }
 
   if (!found) {
