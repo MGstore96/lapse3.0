@@ -63,27 +63,43 @@
     var statusBox = document.getElementById("statusBox");
     var finished = false;
 
-    function setStateClass(mode) {
-        statusBox.classList.remove("ok", "bad");
-        if (mode) statusBox.classList.add(mode);
+      function goIndexOnly() {
+        if (redirected) return;
+        redirected = true;
+        try {
+            if (window.history && typeof window.history.replaceState === "function") {
+                window.history.replaceState(null, "", "index.html");
+            }
+        } catch (e) {}
+        try {
+            window.location.replace("index.html");
+        } catch (e) {
+            window.location.href = "index.html";
+        }
     }
 
-    function setProgress(p, msg, info, mode) {
+    if (backBtn) {
+        backBtn.setAttribute("target", "_self");
+        backBtn.addEventListener("click", function(ev){
+            ev.preventDefault();
+            goIndexOnly();
+        });
+    }
+
+    function setProgress(p, msg, info) {
         p = Math.max(0, Math.min(100, p));
         fill.style.width = p + "%";
         percent.textContent = p + "%";
         status.textContent = msg;
         detail.textContent = info || "";
-        setStateClass(mode || "");
     }
-
 
     function finish(msg, info) {
         if (finished) return;
         finished = true;
-        setProgress(100, msg, info || "Opening Wobkot PS4...");
-        window.setTimeout(function(){ window.location.replace("index.html"); }, 650);
-    }
+        setProgress(100, msg, info || "Opening index.html...");
+        window.setTimeout(goIndexOnly, 1500);
+          }
   
 
     if (!app) {
