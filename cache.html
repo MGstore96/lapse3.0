@@ -28,27 +28,27 @@
   </div>
 
   <div class="cache-actions">
-    <a id="back" href="index.html">Kembali ke Menu</a>
+    <a id="back" href="index.html" target="_self">Kembali ke Menu</a>
   </div>
 
   <div class="thanks-section">
     <h3>TERIMA KASIH KEPADA:</h3>
     <div class="credits-list">
       <span class="credit-item">GamerHack93</span>
-            <span class="credit-item">sleirsgoevy</span>
-            <span class="credit-item">TheFlow</span>
-            <span class="credit-item">Flatz</span>
-            <span class="credit-item">Egycnq</span>
-            <span class="credit-item">Jordy</span>
-            <span class="credit-item">Sonic-Iso</span>
-            <span class="credit-item">Abc</span>
-            <span class="credit-item">Ufm42</span>
-            <span class="credit-item">Prb29327239</span>
-            <span class="credit-item">Feyzee61</span>
-            <span class="credit-item">AlAzif</span>
-            <span class="credit-item">ChendoChap</span>
-            <span class="credit-item">Kameleonre_</span>
-            <span class="credit-item">SiSTR0</span>
+      <span class="credit-item">sleirsgoevy</span>
+      <span class="credit-item">TheFlow</span>
+      <span class="credit-item">Flatz</span>
+      <span class="credit-item">Egycnq</span>
+      <span class="credit-item">Jordy</span>
+      <span class="credit-item">Sonic-Iso</span>
+      <span class="credit-item">Abc</span>
+      <span class="credit-item">Ufm42</span>
+      <span class="credit-item">Prb29327239</span>
+      <span class="credit-item">Feyzee61</span>
+      <span class="credit-item">AlAzif</span>
+      <span class="credit-item">ChendoChap</span>
+      <span class="credit-item">Kameleonre_</span>
+      <span class="credit-item">SiSTR0</span>
     </div>
   </div>
 </div>
@@ -77,11 +77,18 @@
         setStateClass(mode || "");
     }
 
+    function returnToIndexSameTab() {
+        try {
+            window.history.replaceState(null, "", "cache.html");
+        } catch (e) {}
+        window.location.replace("index.html");
+    }
+
     function finish(msg, info) {
         if (finished) return;
         finished = true;
-        setProgress(100, msg, info || "Membuka Wobkot PS4...", "ok");
-        window.setTimeout(function(){ window.location.replace("index.html"); }, 650);
+        setProgress(100, msg, info || "Membuka halaman utama...", "ok");
+        window.setTimeout(returnToIndexSameTab, 650);
     }
 
     if (!app) {
@@ -90,11 +97,11 @@
     }
 
     app.addEventListener("checking", function(){
-        setProgress(0, "Memeriksa cache Wobkot PS4...", "Memeriksa versi manifest");
+        setProgress(0, "Memeriksa cache...", "Memeriksa versi manifest");
     }, false);
 
     app.addEventListener("downloading", function(){
-        setProgress(0, "Menyimpan file Wobkot PS4 ke cache...", "Mengunduh file host yang diperlukan");
+        setProgress(0, "Menyimpan file ke cache...", "Mengunduh file host yang diperlukan");
     }, false);
 
     app.addEventListener("progress", function(e){
@@ -105,7 +112,7 @@
     }, false);
 
     app.addEventListener("cached", function(){
-        finish("Cache selesai — 100%", "Semua file Wobkot PS4 berhasil disimpan ke cache");
+        finish("Cache selesai — 100%", "Semua file berhasil disimpan ke cache");
     }, false);
 
     app.addEventListener("updateready", function(){
@@ -114,12 +121,12 @@
     }, false);
 
     app.addEventListener("noupdate", function(){
-        finish("Cache Wobkot PS4 sudah terbaru — 100%", "Tidak ada versi baru yang tersedia");
+        finish("Cache sudah terbaru — 100%", "Tidak ada versi baru yang tersedia");
     }, false);
 
     app.addEventListener("error", function(){
         if (app.status !== app.UNCACHED) {
-            finish("Menggunakan cache Wobkot PS4 yang ada", "Pembaruan tidak tersedia; melanjutkan dengan versi tersimpan");
+            finish("Menggunakan cache yang ada", "Pembaruan tidak tersedia; melanjutkan dengan versi tersimpan");
         } else {
             setProgress(0, "Gagal mengunduh cache", "Periksa koneksi ke host lalu muat ulang halaman ini", "bad");
         }
@@ -130,13 +137,13 @@
     }, false);
 
     if (window.location.search.indexOf("update=1") !== -1) {
-        setProgress(0, "Memperbarui cache Wobkot PS4...", "Memeriksa pembaruan file");
+        setProgress(0, "Memperbarui cache...", "Memeriksa pembaruan file");
         window.setTimeout(function(){
             try { app.update(); }
             catch (e) { setProgress(0, "Gagal memperbarui cache", String(e), "bad"); }
         }, 300);
     } else if (app.status === app.IDLE) {
-        finish("Cache Wobkot PS4 sudah siap — 100%", "Menggunakan file host yang tersimpan");
+        finish("Cache sudah siap — 100%", "Menggunakan file host yang tersimpan");
     } else if (app.status === app.UPDATEREADY) {
         try { app.swapCache(); } catch (e) {}
         finish("Pembaruan cache selesai — 100%", "Versi host baru sudah siap");
