@@ -77,19 +77,14 @@
         setStateClass(mode || "");
     }
 
-    function redirectToIndex() {
-        try {
-            window.history.replaceState(null, "", "cache.html");
-        } catch (e) {}
-        window.location.replace("index.html");
-    }
 
     function finish(msg, info) {
         if (finished) return;
         finished = true;
-        setProgress(100, msg, info || "Cache berhasil 100%, kembali ke index.html...", "ok");
-        window.setTimeout(redirectToIndex, 1000);
+        setProgress(100, msg, info || "Opening Wobkot PS4...");
+        window.setTimeout(function(){ window.location.replace("index.html"); }, 650);
     }
+  
 
     if (!app) {
         setProgress(0, "Application Cache tidak tersedia", "Browser ini tidak mendukung cache host.", "bad");
