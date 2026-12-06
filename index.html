@@ -1,14 +1,42 @@
 <!DOCTYPE html>
-<html lang="en" manifest="Cache.manifest">
+<html lang="id" manifest="Cache.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9.00- 14.02 Webkit by MGstore</title>
 <link rel="stylesheet" href="style.css">
 <script>
-      if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) {
-        window.location.replace("cache.html");
-      }
+(function() {
+  var app = window.applicationCache;
+  if (!app) return;
+
+  function goToCache() {
+    if (window.location.pathname.indexOf("cache.html") === -1) {
+      try {
+        window.history.replaceState(null, "", "index.html");
+      } catch (e) {}
+      window.location.replace("cache.html");
+    }
+  }
+
+  // Jika belum ada cache sama sekali atau sedang mengunduh/memeriksa saat pertama buka
+  if (
+    app.status === app.UNCACHED ||
+    app.status === app.CHECKING ||
+    app.status === app.DOWNLOADING
+  ) {
+    goToCache();
+    return;
+  }
+
+  // Jika manifest baru ditemukan saat halaman terbuka
+  app.addEventListener("checking", goToCache, false);
+  app.addEventListener("downloading", goToCache, false);
+  app.addEventListener("updateready", function() {
+    try { app.swapCache(); } catch (e) {}
+    goToCache();
+  }, false);
+})();
 </script>
 </head>
 
@@ -28,7 +56,7 @@
   <div id="main-content">
     <div id="console-view" class="app-view selected">
       <div class="status-box" id="statusBox">
-        <div id="liveLog" role="status" aria-live="polite">Starting WebKit...</div>
+        <div id="liveLog" role="status" aria-live="polite">Memulai WebKit...</div>
         <div id="stage"></div>
       </div>
 
@@ -58,20 +86,20 @@
     <h3>TERIMA KASIH KEPADA:</h3>
     <div class="credits-list">
       <span class="credit-item">GamerHack93</span>
-            <span class="credit-item">sleirsgoevy</span>
-            <span class="credit-item">TheFlow</span>
-            <span class="credit-item">Flatz</span>
-            <span class="credit-item">Egycnq</span>
-            <span class="credit-item">Jordy</span>
-            <span class="credit-item">Sonic-Iso</span>
-            <span class="credit-item">Abc</span>
-            <span class="credit-item">Ufm42</span>
-            <span class="credit-item">Prb29327239</span>
-            <span class="credit-item">Feyzee61</span>
-            <span class="credit-item">AlAzif</span>
-            <span class="credit-item">ChendoChap</span>
-            <span class="credit-item">Kameleonre_</span>
-            <span class="credit-item">SiSTR0</span>
+      <span class="credit-item">sleirsgoevy</span>
+      <span class="credit-item">TheFlow</span>
+      <span class="credit-item">Flatz</span>
+      <span class="credit-item">Egycnq</span>
+      <span class="credit-item">Jordy</span>
+      <span class="credit-item">Sonic-Iso</span>
+      <span class="credit-item">Abc</span>
+      <span class="credit-item">Ufm42</span>
+      <span class="credit-item">Prb29327239</span>
+      <span class="credit-item">Feyzee61</span>
+      <span class="credit-item">AlAzif</span>
+      <span class="credit-item">ChendoChap</span>
+      <span class="credit-item">Kameleonre_</span>
+      <span class="credit-item">SiSTR0</span>
     </div>
   </div>
 </div>
