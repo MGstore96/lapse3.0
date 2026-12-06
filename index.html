@@ -3,44 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lapse 3.0 PS4 by MGstore</title>
-<script>
-  (function() {
-    var app = window.applicationCache;
-    if (app && app.status === app.UNCACHED) {
-      window.location.replace("cache.html");
-      return;
-    }
-    if (app) {
-      app.addEventListener("updateready", function() {
-        try { app.swapCache(); } catch (e) {}
-      }, false);
-    }
-  })();
-</script>
+<title>9.00- 14.02 Webkit by MGstore</title>
 <link rel="stylesheet" href="style.css">
+<script>
+      if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) {
+        window.location.replace("cache.html");
+      }
+</script>
 </head>
 
 <body class="quiet">
 
-  <div id="Header">
-    <img src="logo.png" alt="MG Store Logo" class="brand-logo">
-    <div class="badge"><span class="dot"></span> PS4 WebKit Exploit</div>
-    <h1>Lapse 3.0 PS4 by MGstore</h1>
-    <p class="subtitle">Menyiapkan environment &amp; menjalankan payload secara otomatis</p>
+<div class="card">
+  <!-- Logo (Opsional: pastikan file logo.png ada atau ganti/hapus tag img ini jika tidak pakai) -->
+  <div class="logo-wrapper">
+    <img src="logo.png" alt="Host Logo" class="logo-img" onerror="this.parentElement.style.display='none'">
   </div>
 
+  <div class="badge">FW 9.00 – 14.02</div>
+  <h1 class="title">Webkit AfterGlow by MGstore</h1>
+  <hr class="divider">
+
+  <!-- Kotak Status Utama -->
   <div id="main-content">
     <div id="console-view" class="app-view selected">
-      <h1>Lapse 3.0 PS4 by MGstore</h1>
+      <div class="status-box" id="statusBox">
+        <div id="liveLog" role="status" aria-live="polite">Starting WebKit...</div>
+        <div id="stage"></div>
+      </div>
+
+      <div id="nav"></div>
+
+      <!-- Elemen tersembunyi untuk kompatibilitas script src/main.js -->
       <div id="reboot"></div>
       <div id="verdict"></div>
       <div id="danger"></div>
-      <div id="stage">Starting WebKit...</div>
       <div id="vitals"></div>
       <div id="cfg"></div>
       <pre id="early"></pre>
-      <div id="nav"></div>
       <div hidden id="arm"></div>
       <div id="wrap">
         <table>
@@ -51,23 +51,34 @@
       <div id="tally"></div>
       <div id="summary"></div>
     </div>
-
-    <div id="liveLog" role="status" aria-live="polite">Starting WebKit...</div>
-    <div class="ps-symbols">
-      <span>△</span>
-      <span>○</span>
-      <span>✕</span>
-      <span>□</span>
-    </div>
   </div>
 
-  <footer>
-  <p>  Powered by <span>MGstore</span> </p>
-  </footer>
+  <!-- Bagian Kredit / Footer -->
+  <div class="thanks-section">
+    <h3>TERIMA KASIH KEPADA:</h3>
+    <div class="credits-list">
+      <span class="credit-item">GamerHack93</span>
+            <span class="credit-item">sleirsgoevy</span>
+            <span class="credit-item">TheFlow</span>
+            <span class="credit-item">Flatz</span>
+            <span class="credit-item">Egycnq</span>
+            <span class="credit-item">Jordy</span>
+            <span class="credit-item">Sonic-Iso</span>
+            <span class="credit-item">Abc</span>
+            <span class="credit-item">Ufm42</span>
+            <span class="credit-item">Prb29327239</span>
+            <span class="credit-item">Feyzee61</span>
+            <span class="credit-item">AlAzif</span>
+            <span class="credit-item">ChendoChap</span>
+            <span class="credit-item">Kameleonre_</span>
+            <span class="credit-item">SiSTR0</span>
+    </div>
+  </div>
+</div>
 
-  <pre id="scr" aria-label="Host log" hidden></pre>
-  <div id="console" hidden></div>
-  <script src="src/main.js" defer></script>
+<pre id="scr" aria-label="Host log" hidden></pre>
+<div id="console" hidden></div>
 
+<script src="src/main.js" defer></script>
 </body>
 </html>
