@@ -6,37 +6,18 @@
 <title>9.00- 14.02 Webkit by MGstore</title>
 <link rel="stylesheet" href="style.css">
 <script>
-(function() {
-  var app = window.applicationCache;
-  if (!app) return;
-
-  function goToCache() {
-    if (window.location.pathname.indexOf("cache.html") === -1) {
-      try {
-        window.history.replaceState(null, "", "index.html");
-      } catch (e) {}
+  (function() {
+    var app = window.applicationCache;
+    if (app && app.status === app.UNCACHED) {
       window.location.replace("cache.html");
+      return;
     }
-  }
-
-  // Jika belum ada cache sama sekali atau sedang mengunduh/memeriksa saat pertama buka
-  if (
-    app.status === app.UNCACHED ||
-    app.status === app.CHECKING ||
-    app.status === app.DOWNLOADING
-  ) {
-    goToCache();
-    return;
-  }
-
-  // Jika manifest baru ditemukan saat halaman terbuka
-  app.addEventListener("checking", goToCache, false);
-  app.addEventListener("downloading", goToCache, false);
-  app.addEventListener("updateready", function() {
-    try { app.swapCache(); } catch (e) {}
-    goToCache();
-  }, false);
-})();
+    if (app) {
+      app.addEventListener("updateready", function() {
+        try { app.swapCache(); } catch (e) {}
+      }, false);
+    }
+  })();
 </script>
 </head>
 
