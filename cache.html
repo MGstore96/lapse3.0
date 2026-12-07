@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" manifest="Cache.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wobkot PS4 Host - Cache</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    var ac = window.applicationCache;
+    if (!ac) {
+      window.location.replace("index.html");
+      return;
+    }
+
+    function goIndex() {
+      try {
+        history.replaceState(null, "", "index.html");
+      } catch (e) {}
+      window.location.replace("index.html");
+    }
+
+    function setStatus(text, pct) {
+      var logEl = document.getElementById("liveLog");
+      var stageEl = document.getElementById("stage");
+      if (logEl) logEl.textContent = text;
+      if (stageEl && typeof pct === "number") {
+        stageEl.textContent = pct + "%";
+      }
+    }
+
+    function updateProgress(e) {
+      if (e && e.lengthComputable && e.total > 0) {
+        var pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
+        setStatus("Caching offline files...", pct);
+      } else {
+        setStatus("Caching offline files...");
+      }
+    }
+
+    if (ac.status === ac.IDLE || ac.status === ac.UPDATEREADY) {
+      goIndex();
+      return;
+    }
+
+    ac.addEventListener("checking", function () {
+      setStatus("Checking cache manifest...");
+    }, false);
+
+    ac.addEventListener("downloading", function () {
+      setStatus("Downloading offline files...", 0);
+    }, false);
+
+    ac.addEventListener("progress", updateProgress, false);
+
+    ac.addEventListener("cached", function () {
+      setStatus("Cache complete. Loading host...", 100);
+      setTimeout(goIndex, 1200);
+    }, false);
+
+    ac.addEventListener("updateready", function () {
+      try {
+        ac.swapCache();
+      } catch (e) {}
+      setStatus("Cache updated. Loading host...", 100);
+      setTimeout(goIndex, 1200);
+    }, false);
+
+    ac.addEventListener("noupdate", function () {
+      setStatus("Cache up to date. Loading host...", 100);
+      setTimeout(goIndex, 800);
+    }, false);
+
+    ac.addEventListener("error", function () {
+      if (ac.status === ac.IDLE) {
+        goIndex();
+      } else {
+        setStatus("Cache error or incomplete. Check connection and reload.");
+      }
+    }, false);
+
+    ac.addEventListener("obsolete", function () {
+      setStatus("Cache obsolete.");
+    }, false);
+  })();
+</script>
+</head>
+
+<body class="quiet">
+
+<div class="card">
+  <div class="logo-wrapper">
+    <img src="logo.png" alt="Host Logo" class="logo-img" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="badge">Offline Application Cache</div>
+  <h1 class="title">Wobkot PS4 Host</h1>
+  <hr class="divider">
+
+  <div id="main-content">
+    <div id="console-view" class="app-view selected">
+      <div class="status-box" id="statusBox">
+        <div id="liveLog" role="status" aria-live="polite">Preparing offline cache...</div>
+        <div id="stage">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="thanks-section">
+    <h3>DESIGNED &amp; CREDITS BY:</h3>
+    <div class="credits-list">
+      <span class="credit-item">Karo Sharifi</span>
+      <span class="credit-item">Wobkot</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
