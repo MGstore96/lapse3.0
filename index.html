@@ -1,17 +1,30 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" manifest="Cache.manifest">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>9.00- 14.02 Webkit by MGstore</title>
+    <title>9.00- 14.02 Webkit by MGstore</title>
     <link rel="stylesheet" href="style.css">
-    <script src="src/main.js" defer></script>
+    <script>
+      (function() {
+        var app = window.applicationCache;
+        if (app && app.status === app.UNCACHED) {
+          window.location.replace("cache.html");
+          return;
+        }
+        if (app) {
+          app.addEventListener("updateready", function() {
+            try { app.swapCache(); } catch (e) {}
+          }, false);
+        }
+      })();
+    </script>
   </head>
   <body class="quiet">
     <div id="Header">
       <img src="logo.png" alt="MG Store Logo" class="brand-logo">
       <div class="badge"><span class="dot"></span> PS4 9.00 - 14.02</div>
-  <h1 class="title">Webkit AfterGlow by MGstore</h1>
+      <h1 class="title">Webkit AfterGlow by MGstore</h1>
       <p class="subtitle"></p>
     </div>
 
@@ -20,5 +33,6 @@
     </footer>
 
     <pre id="console"></pre>
+    <script src="src/main.js" defer></script>
   </body>
 </html>
