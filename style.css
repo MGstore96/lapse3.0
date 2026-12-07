@@ -399,6 +399,83 @@ footer span {
   font-weight: 600;
 }
 
+.thanks-section {
+  padding-top: 20px;
+  border-top: 1px solid #1f2937;
+  font-size: 15px;
+  color: #94a3b8;
+  line-height: 1.8;
+}
+
+.thanks-section h3 {
+  display: block;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #f50404;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.credits {
+  padding-top: 20px;
+  border-top: 1px solid #1f2937;
+  font-size: 15px;
+  color: #94a3b8;
+  line-height: 1.8;
+}
+
+.credits-label {
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.credits-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.credit-item {
+  color: #cbd5e1;
+  font-weight: 500;
+  background-color: #1e293b;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.credits a,
+.thanks-section a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.credits a:hover,
+.thanks-section a:hover {
+  background-color: #1e293b;
+  border-color: #38bdf8;
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background-color: #1f2937;
+  margin-bottom: 28px;
+}
+
 /* =========================================
    ANIMASI
    ========================================= */
