@@ -476,26 +476,6 @@ function name2oid(name) {
   return mib;
 }
 
-function oidfmt(oid) {
-  if (oid.length === 0) {
-    throw new Error('Empty oid !!');
-  }
-
-  const oid2kind = new Uint32Array([0, 4, ...oid]); // sysctl.oidfmt
-  const out = new Uint32Array(2);
-
-  const out_len = mem.alloc(8);
-  arw.view(out_len).setUint32(0, out.byteLength, true);
-
-  logger.debug(oid2kind.hex());
-
-  if (fn.sysctl.invoke(oid2kind.buffer.data(), oid2kind.length, out.buffer.data(), out_len, 0, 0) === -1) {
-    throw new SyscallError('Unable to sysctl !!');
-  }
-
-  return { kind: out[0], fmt: String.fromCharCode(out[1]) };
-}
-
 function kview(addr) {
   if (kv === undefined) {
     throw new Error('Empty kv !!');
@@ -644,13 +624,12 @@ async function kernel_main() {
 
   find_all_proc();
 
-    // Avoid reapplying if already done
+   // Avoid reapplying if already done
   if (fn.setuid.invoke(0) === -1) {
     jailbreak();
 
     await post_jailbreak();
   }
-
 
   logger.info('===END===');
 }
