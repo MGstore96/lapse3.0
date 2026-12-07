@@ -45,17 +45,6 @@ body::before {
   z-index: 0;
 }
 
-/* =========================================
-   LAYOUT HALAMAN (CACHE.HTML & INDEX.HTML)
-   ========================================= */
-body.cache-page {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-}
-
 body.quiet {
   display: flex;
   flex-direction: column;
@@ -66,9 +55,16 @@ body.quiet {
   position: relative;
 }
 
-/* =========================================
-   KOMPONEN BERSAMA
-   ========================================= */
+#Header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .brand-logo {
   width: 96px;
   height: 96px;
@@ -79,11 +75,6 @@ body.quiet {
   box-shadow: 0 0 25px rgba(0, 210, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.6);
   margin-bottom: 0.9rem;
   transition: transform 0.3s ease;
-}
-
-body.cache-page .brand-logo {
-  width: 92px;
-  height: 92px;
 }
 
 .badge {
@@ -103,45 +94,90 @@ body.cache-page .brand-logo {
   box-shadow: 0 0 20px rgba(0, 112, 209, 0.25);
 }
 
-body.cache-page .badge {
-  margin-bottom: 0.65rem;
-}
-
 .badge .dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--ps-cyan);
+  background: hwb(120 7% 0%);
   box-shadow: 0 0 8px var(--ps-cyan);
   animation: pulse 1.6s infinite ease-in-out;
 }
 
-.ps-symbols {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-top: 1.25rem;
-  color: rgba(148, 163, 184, 0.35);
-  font-size: 0.95rem;
-  user-select: none;
+#Header h1 {
+  font-size: clamp(1.75rem, 4vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 10px 30px rgba(0, 112, 209, 0.2);
 }
 
-/* =========================================
-   STYLE KHUSUS CACHE.HTML
-   ========================================= */
+#Header .subtitle {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-top: 0.25rem;
+}
+
+#console {
+  display: none !important;
+}
+
+footer {
+  position: fixed;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  z-index: 2;
+  letter-spacing: 0.3px;
+}
+
+footer span {
+  color: var(--ps-cyan);
+  font-weight: 600;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+/* Layout Khusus Halaman Cache (cache.html) */
+body.cache-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 1.5rem;
+  position: relative;
+}
+
+body.cache-page #Header {
+  margin-bottom: 1.25rem;
+}
+
+body.cache-page .brand-logo {
+  width: 96px;
+  height: 96px;
+}
+
 #cache-box {
   position: relative;
   z-index: 2;
-  width: min(720px, 92vw);
+  width: 100%;
+  max-width: 680px;
   text-align: center;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 22px;
+  border-radius: 20px;
   padding: 2rem;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow:
-    0 25px 50px -12px rgba(0, 0, 0, 0.72),
+    0 25px 50px -12px rgba(0, 0, 0, 0.7),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
@@ -160,7 +196,7 @@ body.cache-page .badge {
 
 #cache-box h1 {
   margin: 0 0 4px;
-  font-size: clamp(1.7rem, 4.5vw, 2.45rem);
+  font-size: clamp(1.75rem, 4vw, 2.55rem);
   font-weight: 800;
   letter-spacing: -0.5px;
   background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 100%);
@@ -169,16 +205,14 @@ body.cache-page .badge {
 }
 
 #subtitle {
-  margin: 0 0 22px;
+  margin: 0.25rem 0 18px;
   color: var(--text-muted);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
 #status {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #e0f2fe;
   margin-bottom: 6px;
@@ -193,8 +227,8 @@ body.cache-page .badge {
 
 .bar {
   width: 100%;
-  height: 20px;
-  margin-top: 18px;
+  height: 18px;
+  margin-top: 16px;
   padding: 2px;
   background: rgba(6, 10, 20, 0.78);
   border: 1px solid rgba(0, 210, 255, 0.22);
@@ -222,15 +256,15 @@ body.cache-page .badge {
 }
 
 #back {
-  margin-top: 22px;
+  margin-top: 18px;
   display: inline-block;
-  padding: 11px 24px;
+  padding: 10px 22px;
   border-radius: 10px;
   border: 1px solid rgba(0, 210, 255, 0.35);
   background: rgba(0, 112, 209, 0.22);
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   text-decoration: none;
   transition: all 0.2s ease;
 }
@@ -243,196 +277,3 @@ body.cache-page .badge {
   transform: translateY(-1px);
 }
 
-/* =========================================
-   STYLE KHUSUS INDEX.HTML
-   ========================================= */
-#Header {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  margin-bottom: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-#Header h1 {
-  font-size: clamp(1.75rem, 4vw, 2.55rem);
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 10px 30px rgba(0, 112, 209, 0.2);
-}
-
-#Header .subtitle {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  margin-top: 0.25rem;
-}
-
-#main-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 680px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 20px;
-  padding: 2rem;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow:
-    0 25px 50px -12px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-#main-content::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 15%;
-  right: 15%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--ps-cyan), var(--ps-blue), transparent);
-}
-
-#console-view h1 {
-  display: none;
-}
-
-#liveLog {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 62px;
-  padding: 1rem 1.5rem;
-  border-radius: 12px;
-  background: rgba(6, 10, 20, 0.65);
-  border: 1px solid rgba(0, 210, 255, 0.22);
-  color: #e0f2fe;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  font-size: 1.05rem;
-  font-weight: 600;
-  text-align: center;
-  letter-spacing: 0.3px;
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.4);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.progress-track {
-  width: 100%;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.07);
-  border-radius: 999px;
-  margin-top: 1.25rem;
-  overflow: hidden;
-  position: relative;
-}
-
-.progress-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 35%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--ps-blue), var(--ps-cyan));
-  box-shadow: 0 0 12px var(--ps-cyan);
-  animation: loadingSweep 2s infinite ease-in-out;
-}
-
-#stage {
-  font-size: 1.25rem;
-  font-weight: 600;
-  padding: 14px 18px;
-  border-radius: 10px;
-  margin-bottom: 14px;
-  background: rgba(0, 112, 209, 0.15);
-  border-left: 5px solid var(--ps-blue);
-  color: #e2e8f0;
-}
-
-#stage.ok {
-  background: var(--ok-bg);
-  border-left-color: var(--ok-color);
-  color: #a7f3d0;
-}
-
-#stage.bad {
-  background: rgba(239, 68, 68, 0.15);
-  border-left-color: #ef4444;
-  color: #fecaca;
-}
-
-body.quiet #stage,
-body.quiet #wrap,
-body.quiet td.d .pu,
-body.quiet td.d .ev {
-  display: none;
-}
-
-#nav, #wrap, #scr, #console {
-  display: none !important;
-}
-
-#nav a {
-  display: inline-block;
-  margin: 0 10px 8px 0;
-  padding: 10px 18px;
-  background: rgba(30, 41, 59, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  border-radius: 8px;
-  color: #f8fafc;
-  text-decoration: none;
-  font-size: 1rem;
-  transition: all 0.2s ease;
-}
-
-#nav a:focus, #nav a:hover {
-  outline: none;
-  border-color: var(--ps-cyan);
-  background: rgba(0, 112, 209, 0.35);
-  box-shadow: 0 0 15px var(--ps-glow);
-}
-
-#arm {
-  font-size: 1.25rem;
-  padding: 16px;
-  text-align: center;
-  color: var(--warn-color);
-}
-
-footer {
-  position: fixed;
-  bottom: 14px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.82rem;
-  z-index: 2;
-  letter-spacing: 0.3px;
-}
-
-footer span {
-  color: var(--ps-cyan);
-  font-weight: 600;
-}
-
-/* =========================================
-   ANIMASI
-   ========================================= */
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
-}
-
-@keyframes loadingSweep {
-  0% { left: -35%; }
-  100% { left: 100%; }
-}
