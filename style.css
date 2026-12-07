@@ -45,7 +45,9 @@ body::before {
   z-index: 0;
 }
 
-/* Layout Khusus Halaman Cache (cache.html) */
+/* =========================================
+   LAYOUT HALAMAN (CACHE.HTML & INDEX.HTML)
+   ========================================= */
 body.cache-page {
   height: 100%;
   display: flex;
@@ -54,7 +56,6 @@ body.cache-page {
   padding: 1.5rem;
 }
 
-/* Layout Khusus Halaman Utama (index.html) */
 body.quiet {
   display: flex;
   flex-direction: column;
@@ -65,7 +66,9 @@ body.quiet {
   position: relative;
 }
 
-/* Branding & Komponen Bersama */
+/* =========================================
+   KOMPONEN BERSAMA
+   ========================================= */
 .brand-logo {
   width: 96px;
   height: 96px;
@@ -111,26 +114,6 @@ body.cache-page .badge {
   background: var(--ps-cyan);
   box-shadow: 0 0 8px var(--ps-cyan);
   animation: pulse 1.6s infinite ease-in-out;
-}
-
-.progress-track {
-  width: 100%;
-  height: 10px;
-  margin-top: 14px;
-  padding: 2px;
-  background: rgba(6, 10, 20, 0.78);
-  border: 1px solid rgba(0, 210, 255, 0.22);
-  border-radius: 999px;
-  overflow: hidden;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-.progress-bar {
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--ps-blue), var(--ps-cyan));
-  box-shadow: 0 0 12px rgba(0, 210, 255, 0.45);
 }
 
 .ps-symbols {
@@ -341,6 +324,28 @@ body.cache-page .badge {
   text-overflow: ellipsis;
 }
 
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 35%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ps-blue), var(--ps-cyan));
+  box-shadow: 0 0 12px var(--ps-cyan);
+  animation: loadingSweep 2s infinite ease-in-out;
+}
+
 #stage {
   font-size: 1.25rem;
   font-weight: 600;
@@ -417,83 +422,6 @@ footer {
 footer span {
   color: var(--ps-cyan);
   font-weight: 600;
-}
-
-.thanks-section {
-  padding-top: 20px;
-  border-top: 1px solid #1f2937;
-  font-size: 15px;
-  color: #94a3b8;
-  line-height: 1.8;
-}
-
-.thanks-section h3 {
-  display: block;
-  font-size: 15px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #f50404;
-  margin-bottom: 12px;
-  font-weight: 600;
-}
-
-.credits {
-  padding-top: 20px;
-  border-top: 1px solid #1f2937;
-  font-size: 15px;
-  color: #94a3b8;
-  line-height: 1.8;
-}
-
-.credits-label {
-  display: block;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #64748b;
-  margin-bottom: 8px;
-}
-
-.credits-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px 12px;
-}
-
-.credit-item {
-  color: #cbd5e1;
-  font-weight: 500;
-  background-color: #1e293b;
-  padding: 4px 12px;
-  border-radius: 6px;
-  font-size: 14px;
-}
-
-.credits a,
-.thanks-section a {
-  color: #38bdf8;
-  text-decoration: none;
-  font-weight: 600;
-  background-color: #0f172a;
-  border: 1px solid #1e293b;
-  padding: 4px 12px;
-  border-radius: 6px;
-  font-size: 14px;
-}
-
-.credits a:hover,
-.thanks-section a:hover {
-  background-color: #1e293b;
-  border-color: #38bdf8;
-}
-
-.divider {
-  border: 0;
-  height: 1px;
-  background-color: #1f2937;
-  margin-bottom: 28px;
 }
 
 /* =========================================
