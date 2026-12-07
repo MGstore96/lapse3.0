@@ -1,25 +1,25 @@
-<!doctype html>
-<html lang="id" manifest="Cache.manifest">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>9.00- 14.02 Webkit by MGstore</title>
-    <link rel="stylesheet" href="style.css">
-    <script>
-      (function() {
-        var app = window.applicationCache;
-        if (app && app.status === app.UNCACHED) {
-          window.location.replace("cache.html");
-          return;
-        }
-        if (app) {
-          app.addEventListener("updateready", function() {
-            try { app.swapCache(); } catch (e) {}
-          }, false);
-        }
-      })();
-    </script>
-  </head>
+<!DOCTYPE html>
+<html lang="en" manifest="Cache.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.00- 14.02 Webkit by MGstore</title>
+<script>
+  (function() {
+    var app = window.applicationCache;
+    if (app && app.status === app.UNCACHED) {
+      window.location.replace("cache.html");
+      return;
+    }
+    if (app) {
+      app.addEventListener("updateready", function() {
+        try { app.swapCache(); } catch (e) {}
+      }, false);
+    }
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
   <body class="quiet">
     <div id="Header">
       <img src="logo.png" alt="MG Store Logo" class="brand-logo">
