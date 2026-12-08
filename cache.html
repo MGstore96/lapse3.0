@@ -224,12 +224,11 @@
     <img src="logo.png" alt="MG Store Logo" class="brand-logo">
     <div class="badge"><span class="dot"></span> Offline Cache</div>
     <h1>Webkit AfterGlow by MGstore</h1>
-    <p id="subtitle">Cache</p>
+    <p id="subtitle"></p>
     <div id="status">Preparing cache...</div>
     <div id="detail"></div>
     <div class="bar"><div id="fill"></div></div>
     <div id="percent">0%</div>
-    <a id="back" href="index.html" target="_self">Back to Menu</a>
     <div class="ps-symbols">
       <span>△</span>
       <span>○</span>
@@ -245,7 +244,6 @@
     var percent = document.getElementById("percent");
     var status = document.getElementById("status");
     var detail = document.getElementById("detail");
-    var backBtn = document.getElementById("back");
     var finished = false;
 
     function goSameTab() {
@@ -254,13 +252,6 @@
         } catch (e) {
             window.location.href = "index.html";
         }
-    }
-
-    if (backBtn) {
-        backBtn.addEventListener("click", function(ev){
-            ev.preventDefault();
-            goSameTab();
-        });
     }
 
     function setProgress(p, msg, info) {
@@ -275,11 +266,11 @@
         if (finished) return;
         finished = true;
         setProgress(100, msg, info || "Opening AfterGlow PS4...");
-        window.setTimeout(goSameTab, 1500);
+        window.setTimeout(goSameTab, 650);
     }
 
     if (!app) {
-        setProgress(0, "Application Cache unavailable", "This browser does not support the host cache.");
+        setProgress(0, "Cache Tidak Tersedia ", "Hanya Untuk PS4 Firmware 9.00 - 14.02.");
         return;
     }
 
