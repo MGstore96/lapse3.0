@@ -5,17 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9.00- 14.02 Webkit by MGstore</title>
 <script>
-  if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) {
+  if (window.applicationCache.status=='0')
+  {
     window.location.replace("cache.html");
   }
-</script>
+  </script>
+      <pre id="console"></pre>
+  <script src="src/main.js" defer></script>
 <style>
   :root {
     --bg-base: #060913;
     --ps-blue: #0070d1;
     --ps-cyan: #00d2ff;
     --ps-glow: rgba(0, 112, 209, 0.35);
-    --card-bg: rgba(14, 20, 36, 0.85);
+    --card-bg: rgba(14, 20, 36, 0.72);
     --card-border: rgba(255, 255, 255, 0.08);
     --text-main: #f1f5f9;
     --text-muted: #94a3b8;
@@ -131,7 +134,7 @@
     margin-top: 0.25rem;
   }
 
-  /* Kartu Status Utama (Diringankan tanpa backdrop-filter agar hemat RAM PS4) */
+  /* Kartu Status Utama */
   #main-content {
     position: relative;
     z-index: 2;
@@ -141,6 +144,8 @@
     border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 2rem;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     box-shadow: 
       0 25px 50px -12px rgba(0, 0, 0, 0.7),
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -308,29 +313,11 @@
       <img src="logo.png" alt="MG Store Logo" class="brand-logo">
       <div class="badge"><span class="dot"></span> PS4 9.00 - 14.02</div>
       <h1 class="title">Webkit AfterGlow by MGstore</h1>
-      <p class="subtitle">Mempersiapkan memori sistem...</p>
+      <p class="subtitle"></p>
     </div>
 
     <footer>
       <p>Powered by <span>MGstore</span></p>
     </footer>
-
-    <pre id="console"></pre>
-
-    <script>
-      window.addEventListener("load", function () {
-        var subtitle = document.querySelector("#Header .subtitle");
-        
-        // Beri jeda 1.5 detik agar WebKit selesai merender UI & membebaskan memori sisa
-        setTimeout(function () {
-          if (subtitle) {
-            subtitle.textContent = "Menjalankan WebKit Exploit...";
-          }
-          var exploitScript = document.createElement("script");
-          exploitScript.src = "src/main.js";
-          document.body.appendChild(exploitScript);
-        }, 1500);
-      });
-    </script>
   </body>
 </html>
