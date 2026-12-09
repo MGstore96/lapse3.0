@@ -624,7 +624,7 @@ async function kernel_main() {
 
   find_all_proc();
 
-   // Avoid reapplying if already done
+ // Avoid reapplying if already done
   if (fn.setuid.invoke(0) === -1) {
     jailbreak();
 
